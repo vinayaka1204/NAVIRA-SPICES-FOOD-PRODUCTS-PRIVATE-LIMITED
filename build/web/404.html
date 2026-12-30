@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found | NAVIRA SPICES &amp; FOOD PRODUCTS PRIVATE LIMITED</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #1A110E; --gold: #D4A16A; --cream: #FBF4EE; --muted: #CBBDB6; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: radial-gradient(circle at 70% 25%, rgba(184, 122, 61, 0.2), transparent 50%), var(--bg);
+      color: var(--cream);
+      font-family: 'Hanken Grotesk', sans-serif;
+      text-align: center;
+    }
+    .card {
+      max-width: 540px;
+      padding: 48px 36px;
+      border-radius: 24px;
+      background: rgba(38, 24, 21, 0.85);
+      border: 1px solid rgba(212, 161, 106, 0.28);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .code {
+      font-family: 'Source Serif 4', serif;
+      font-size: clamp(4rem, 12vw, 6.2rem);
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: 'Source Serif 4', serif;
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+    p {
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    a {
+      display: inline-block;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.25s ease;
+    }
+    a:hover { transform: translateY(-2px); }
+    .primary { background: linear-gradient(135deg, #B87A3D, #8F5B29); color: #fff; }
+    .secondary { border: 1.5px solid rgba(212, 161, 106, 0.45); color: var(--cream); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="code">404</div>
+    <h1>Page Not Found</h1>
+    <p>
+      The page you are looking for has moved or does not exist. Explore NAVIRA SPICES &amp; FOOD
+      PRODUCTS PRIVATE LIMITED’s full catalogue of Coorg coffees and natural spices from the homepage.
+    </p>
+    <div class="actions">
+      <a href="/" class="primary">Back to Homepage</a>
+      <a href="https://wa.me/917975725515" target="_blank" rel="noopener noreferrer" class="secondary">WhatsApp Us</a>
+    </div>
+  </div>
+</body>
+</html>

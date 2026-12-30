@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAVIRA SPICES &amp; FOOD PRODUCTS PRIVATE LIMITED | Coorg Coffee &amp; Natural Spices</title>
+  <meta name="description" content="Official corporate website of NAVIRA SPICES &amp; FOOD PRODUCTS PRIVATE LIMITED — single-origin Coorg coffee, natural spices, small-batch artisanal roasting, and B2B supply from Kodagu, Karnataka." />
+  <meta name="keywords" content="Navira Spices, Navira Coffee, Coorg Coffee, Kodagu Spices, Filter Coffee, Arabica Peaberry, Robusta, Green Coffee, Shanivarsanthe, Somvarpet, Karnataka" />
+  <meta name="theme-color" content="#1A110E" />
+
+  <!-- Open Graph / Social Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="NAVIRA SPICES &amp; FOOD PRODUCTS PRIVATE LIMITED" />
+  <meta property="og:description" content="From the lush Western Ghats of Coorg — single-origin coffee, natural spices, and direct-from-origin food products." />
+  <meta property="og:url" content="https://naviraapp.vercel.app/" />
+  <meta property="og:image" content="https://naviraapp.vercel.app/images/hero_banner.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NAVIRA SPICES &amp; FOOD PRODUCTS PRIVATE LIMITED" />
+  <meta name="twitter:description" content="Authentic Coorg coffee and natural spice products crafted in Kodagu, Karnataka." />
+  <meta name="twitter:image" content="https://naviraapp.vercel.app/images/hero_banner.png" />
+
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle Initial Page Loader -->
+  <div id="page-loader" aria-hidden="true">
+    <div class="loader-brand">NAVIRA</div>
+    <div class="loader-bar"><span></span></div>
+  </div>
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="nav-brand" aria-label="NAVIRA Home">
+        <img src="images/logo.png" alt="Navira Spices &amp; Coffee Logo" class="nav-logo" />
+        <div class="nav-brand-text">
+          <span class="nav-brand-name">NAVIRA</span>
+          <span class="nav-brand-sub">Spices &amp; Food Products</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#products">Our Products</a></li>
+          <li><a href="#manufacturing">Process</a></li>
+          <li><a href="#quality">Quality</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#why-us">Why Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#inquiry" class="btn btn-primary btn-sm">Business Inquiry</a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <span style="font-family:var(--font-serif);font-size:1.25rem;letter-spacing:0.16em;color:var(--accent-gold);font-weight:700;">NAVIRA</span>
+        <button type="button" class="drawer-close" id="drawer-close" aria-label="Close menu">&times;</button>
+      </div>
+      <ul class="drawer-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#products">Our Products</a></li>
+        <li><a href="#manufacturing">Manufacturing Process</a></li>
+        <li><a href="#quality">Quality Assurance</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#why-us">Why Choose Us</a></li>
+        <li><a href="#inquiry">Business Inquiry</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+      <div class="drawer-footer">
+        <a href="https://wa.me/917975725515" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">WhatsApp: +91 7975725515</a>
+        <a href="mailto:vinyakakv586@gmail.com" class="btn btn-outline-light btn-sm">vinyakakv586@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- =====================================================================
+         1. HOME / HERO
+         ===================================================================== -->
+    <section id="home" class="hero">
+      <div class="hero-bg">
+        <img src="images/hero_banner.png" alt="Navira Coorg coffee and spice estates banner" />
+      </div>
+      <div class="hero-overlay"></div>
+
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="dot"></span>
+            Kodagu (Coorg) • Western Ghats, India
+          </div>
+          <h1 class="hero-title">
+            Authentic <span>Spices &amp; Single-Origin</span> Coorg Coffee.
+          </h1>
+          <p class="hero-tagline">
+            <strong>NAVIRA SPICES &amp; FOOD PRODUCTS PRIVATE LIMITED</strong> brings shade-grown
+            coffee beans, artisanal filter blends, and natural Western Ghats spice heritage directly
+            from Kodagu plantations to discerning homes, retailers, and business partners.
+          </p>
+          <div class="hero-cta">
+            <a href="#products" class="btn btn-primary">Explore Product Catalogue</a>
+            <a href="#inquiry" class="btn btn-outline-light">Request Bulk Quote</a>
+            <a href="https://wa.me/917975725515?text=Hello%20Navira%20Spices%20%26%20Food%20Products%2C%20I%20would%20like%20to%20inquire%20about%20your%20products." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">WhatsApp Us</a>
+          </div>
+
+          <div class="hero-highlights">
+            <div>
+              <div class="hero-highlight-value">20 SKUs</div>
+              <div class="hero-highlight-label">Coffee &amp; Spiced Blends</div>
+            </div>
+            <div>
+              <div class="hero-highlight-value">5 Regions</div>
+              <div class="hero-highlight-label">South Indian Origin Belts</div>
+            </div>
+            <div>
+              <div class="hero-highlight-value">100%</div>
+              <div class="hero-highlight-label">Direct Estate Sourced</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card reveal">
+          <div class="hero-card-img">
+            <img src="images/product_pack.png" alt="Navira signature eco-friendly product packaging" />
+          </div>
+          <div class="hero-card-eyebrow">Featured Heritage Line</div>
+          <h2 class="hero-card-title">Small-Batch Roasted &amp; Eco-Packed</h2>
+          <p class="hero-card-desc">
+            From Single-Origin Arabica Peaberry and 80:20 Filter Coffee to Spiced Cardamom and
+            Cinnamon blends—crafted for consistent aroma and freshness.
+          </p>
+          <div class="hero-card-meta">
+            <span>Shanivarsanthe, Kodagu</span>
+            <span>B2B &amp; Retail Supply</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Trust Strip -->
+    <div class="trust-strip">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          Shade-Grown Coorg Heritage
+        </div>
+        <div class="trust-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Quality-Checked Small Batches
+        </div>
+        <div class="trust-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Direct Farmer Sourcing
+        </div>
+        <div class="trust-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          Biodegradable Kraft Packaging
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         2. ABOUT US
+         ===================================================================== -->
+    <section id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-media reveal">
+            <div class="about-img-main">
+              <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=900&q=80" alt="Artisanal coffee roasting and spice heritage in Coorg" loading="lazy" />
+            </div>
+            <div class="about-float-card">
+              <strong>Coorg Origin</strong>
+              <span>Rooted in Shanivarsanthe, Somvarpet (TQ), Kodagu District, Karnataka.</span>
+            </div>
+          </div>
+
+          <div class="about-content reveal">
+            <span class="eyebrow">About Our Company</span>
+            <h2 class="section-heading">Born in the Lush Hills of Kodagu (Coorg)</h2>
+            <p>
+              Nestled high in the Western Ghats of Karnataka, Coorg (Kodagu) is celebrated as India’s
+              coffee capital and a thriving hub for aromatic cardamom, black pepper, and cinnamon.
+              At <strong>NAVIRA SPICES &amp; FOOD PRODUCTS PRIVATE LIMITED</strong>, we source single-origin
+              Arabica, bold Robusta, and natural spices cultivated beneath native forest canopy trees.
+            </p>
+            <p>
+              Every batch is carefully sorted and slow-roasted in small drum roasters to unlock rich cocoa
+              undertones, nutty aromas, and velvety crema. Whether supplying traditional 80:20 South Indian
+              Filter Coffee, dark Peaberry roasts, gourmet instant craft blends, or spice-infused coffee
+              varieties, Navira stands for authentic taste and honest sourcing.
+            </p>
+
+            <div class="vm-grid">
+              <div class="vm-card">
+                <h3>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-caramel)" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                  Our Vision
+                </h3>
+                <p>To position Kodagu’s finest natural spices and single-origin coffees as a trusted benchmark for quality across domestic and international markets.</p>
+              </div>
+              <div class="vm-card">
+                <h3>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-forest)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  Our Mission
+                </h3>
+                <p>Deliver consistently pure, fresh, sustainably packed food products while empowering local smallholder farmers through transparent direct partnerships.</p>
+              </div>
+            </div>
+
+            <a href="#manufacturing" class="btn btn-dark">Discover Our Process</a>
+          </div>
+        </div>
+
+        <!-- Sustainability & Core Values (From real sustainability_screen.dart) -->
+        <div class="values-grid">
+          <div class="value-card reveal">
+            <div class="icon-circle green">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            </div>
+            <h4>Shade-Grown Forest Coffee</h4>
+            <p>Cultivated under native canopy trees to safeguard bird biodiversity and rainforest ecosystems in the Western Ghats.</p>
+          </div>
+          <div class="value-card reveal">
+            <div class="icon-circle">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h4>Fair Trade &amp; Farmers</h4>
+            <p>Direct sourcing eliminates middlemen and rewards smallholder coffee planters in Kodagu fairly for premium harvests.</p>
+          </div>
+          <div class="value-card reveal">
+            <div class="icon-circle green">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.2a1.8 1.8 0 0 0 1.56-.9 1.8 1.8 0 0 0 0-1.8L17 10"/><path d="m14 6-2-3-2 3"/></svg>
+            </div>
+            <h4>Biodegradable Packaging</h4>
+            <p>Plant-derived PLA-lined kraft pouches with degassing valves protect peak aroma while supporting eco-conscious disposal.</p>
+          </div>
+          <div class="value-card reveal">
+            <div class="icon-circle">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            </div>
+            <h4>Responsible Water Use</h4>
+            <p>Wet processing practices recycle water back into organic compost for local cardamom and pepper vines.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. OUR PRODUCTS
+         ===================================================================== -->
+    <section id="products" class="bg-cream">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <span class="eyebrow">Product Catalogue</span>
+          <h2 class="section-heading">Signature Coffee &amp; Spiced Collections</h2>
+          <p class="section-sub">
+            Browse all 20 curated Navira offerings. Filter by category, search by origin or flavor notes,
+            inspect full details, or send an instant WhatsApp inquiry for any product.
+          </p>
+        </div>
+
+        <div class="catalog-controls reveal">
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="product-search" placeholder="Search by name, origin, roast, or flavor notes..." aria-label="Search products" />
+          </div>
+          <select id="product-sort" class="sort-select" aria-label="Sort products">
+            <option value="featured">Sort: Featured</option>
+            <option value="rating">Sort: Highest Rated</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name">Name: A to Z</option>
+          </select>
+        </div>
+
+        <div class="category-tabs" id="category-tabs" role="tablist" aria-label="Product categories"></div>
+
+        <div class="product-count-bar">
+          <span id="product-count">Loading products...</span>
+          <span>Click <strong>Details</strong> for sizes, grind options &amp; direct inquiry</span>
+        </div>
+
+        <div class="products-grid" id="products-grid"></div>
+
+        <div class="placeholder-note reveal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-caramel-dark)" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <div>
+            <strong>Additional Bulk Spices &amp; Export Specifications (Editable Placeholder):</strong>
+            For whole spices (Cardamom, Black Pepper, Cinnamon, Cloves) or custom B2B/private-label formulations,
+            please reach out via the <a href="#inquiry" style="color:var(--accent-caramel-dark);font-weight:700;text-decoration:underline;">Business Inquiry form</a>
+            or WhatsApp for current harvest specs and MOQ sheets.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. MANUFACTURING PROCESS
+         ===================================================================== -->
+    <section id="manufacturing" class="bg-dark">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <span class="eyebrow light">Manufacturing Process</span>
+          <h2 class="section-heading light">From Western Ghats Harvest to Sealed Freshness</h2>
+          <p class="section-sub light">
+            Every Navira batch moves through six disciplined stages designed to preserve natural aroma,
+            purity, and consistent cup quality.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-card reveal">
+            <div class="step-num">01</div>
+            <h3>Raw Material Sourcing</h3>
+            <p>Handpicked Arabica, Robusta, and natural spices sourced directly from trusted shade-grown estates across Coorg, Chikmagalur, Nilgiris, Malabar, and Wayanad.</p>
+          </article>
+          <article class="timeline-card reveal">
+            <div class="step-num">02</div>
+            <h3>Cleaning &amp; Grading</h3>
+            <p>Careful physical cleaning, density sorting, and grade selection (Peaberry, Parchment AB, AA) to isolate uniform, defect-free beans and spice lots.</p>
+          </article>
+          <article class="timeline-card reveal">
+            <div class="step-num">03</div>
+            <h3>Artisanal Roasting &amp; Processing</h3>
+            <p>Small-batch drum roasting tailored to light, medium-dark, dark, and French espresso profiles—or gentle blending with green cardamom and Ceylon cinnamon.</p>
+          </article>
+          <article class="timeline-card reveal">
+            <div class="step-num">04</div>
+            <h3>Quality Inspection</h3>
+            <p>Batch-level sensory evaluation of aroma, roast consistency, grind fineness, and freshness before any lot clears for packing.</p>
+          </article>
+          <article class="timeline-card reveal">
+            <div class="step-num">05</div>
+            <h3>Hygienic Packaging</h3>
+            <p>Sealed promptly in aroma-lock retail pouches (60g to 1kg) and biodegradable kraft bags designed to protect volatile oils during transit.</p>
+          </article>
+          <article class="timeline-card reveal">
+            <div class="step-num">06</div>
+            <h3>Storage &amp; Distribution</h3>
+            <p>Moisture-controlled storage in Kodagu with prompt dispatch for retail orders, cafés, corporate buyers, and regional distribution partners.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. QUALITY ASSURANCE
+         ===================================================================== -->
+    <section id="quality">
+      <div class="container">
+        <div class="qa-grid">
+          <div class="reveal">
+            <span class="eyebrow">Quality Assurance</span>
+            <h2 class="section-heading">Purity, Traceability &amp; Honest Standards</h2>
+            <p class="section-sub" style="margin-bottom:28px;">
+              We believe trust is built through transparency. Every lot originates from known South Indian
+              growing belts and is handled cleanly from harvest to dispatch.
+            </p>
+
+            <div class="qa-cards">
+              <div class="qa-card">
+                <h4>Origin Traceability</h4>
+                <p>Clear mapping of each blend to its source estate belt—Suntikoppa, Somwarpet, Madikeri, Kutta, Virajpet, Malabar, and Nilgiris.</p>
+              </div>
+              <div class="qa-card">
+                <h4>Small-Batch Freshness</h4>
+                <p>Controlled batch sizes help maintain rich crema, balanced bitterness, and vivid spice aroma in every dispatched pack.</p>
+              </div>
+              <div class="qa-card">
+                <h4>Food-Safe Compliance*</h4>
+                <p><em>[Editable Placeholder: Insert verified FSSAI License No., ISO / HACCP / Spices Board registration numbers here.]</em></p>
+              </div>
+              <div class="qa-card">
+                <h4>Zero Artificial Fillers</h4>
+                <p>Single-origin lines contain 0% chicory, while traditional filter blends clearly disclose exact 80:20 or 85:15 ratios.</p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="origin-panel reveal">
+            <span class="eyebrow" style="margin-bottom:8px;">Origin Explorer</span>
+            <h3>Explore Our Sourcing Regions on Google Maps</h3>
+            <p>Select any authentic growing region below to inspect its geography directly on Google Maps.</p>
+            <div class="origin-chips" id="origin-chips"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. IMAGE GALLERY
+         ===================================================================== -->
+    <section id="gallery" class="bg-cream">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <span class="eyebrow">Visual Gallery</span>
+          <h2 class="section-heading">Inside Our Craft &amp; Origin</h2>
+          <p class="section-sub">
+            Click any photograph to open the full-resolution lightbox view with keyboard navigation.
+          </p>
+        </div>
+
+        <div class="gallery-filters" id="gallery-filters"></div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. WHY CHOOSE US, STATISTICS & TESTIMONIALS
+         ===================================================================== -->
+    <section id="why-us">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <span class="eyebrow">Why Choose Navira</span>
+          <h2 class="section-heading">Built for Discerning Buyers &amp; Business Partners</h2>
+          <p class="section-sub">
+            Direct Kodagu provenance paired with modern responsiveness via WhatsApp, email, and tailored B2B supply.
+          </p>
+        </div>
+
+        <!-- Business Statistics (Verified + clearly labeled editable placeholders) -->
+        <div class="stats-band">
+          <div class="stat-card reveal">
+            <div class="stat-num" data-target="20" data-suffix="+">0</div>
+            <div class="stat-label">Product Offerings</div>
+            <div class="stat-tag">Verified Catalogue</div>
+          </div>
+          <div class="stat-card reveal">
+            <div class="stat-num" data-target="5" data-suffix="">0</div>
+            <div class="stat-label">Origin Regions</div>
+            <div class="stat-tag">South India Belts</div>
+          </div>
+          <div class="stat-card reveal">
+            <div class="stat-num" data-target="100" data-suffix="%">0</div>
+            <div class="stat-label">Direct Estate Focus</div>
+            <div class="stat-tag">Traceable Sourcing</div>
+          </div>
+          <div class="stat-card reveal">
+            <div class="stat-num" style="font-size:1.75rem;padding-top:10px;">Add Value</div>
+            <div class="stat-label">Annual Capacity / Partners</div>
+            <div class="stat-tag">Editable Placeholder</div>
+          </div>
+        </div>
+
+        <div class="why-grid">
+          <div class="why-card reveal">
+            <div class="icon-circle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg></div>
+            <h4>Direct-from-Origin Advantage</h4>
+            <p>Headquartered inside Kodagu’s coffee &amp; spice belt—giving partners fresher lots and closer harvest oversight.</p>
+          </div>
+          <div class="why-card reveal">
+            <div class="icon-circle green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <h4>Transparent Specifications</h4>
+            <p>Exact origin, roast level, chicory percentage, tasting notes, and available pack sizes listed clearly on every SKU.</p>
+          </div>
+          <div class="why-card reveal">
+            <div class="icon-circle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+            <h4>Fast Direct Communication</h4>
+            <p>No portals or logins required—connect directly with our team via WhatsApp or email for rapid quotes and confirmations.</p>
+          </div>
+          <div class="why-card reveal">
+            <div class="icon-circle green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></div>
+            <h4>Flexible Pack Sizes</h4>
+            <p>Retail jars and pouches (60g, 120g, 250g, 500g, 1kg) alongside custom bulk supply tailored for cafés and wholesalers.</p>
+          </div>
+          <div class="why-card reveal">
+            <div class="icon-circle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <h4>Sustainable Stewardship</h4>
+            <p>Committed to shade-grown biodiversity, fair farmer pricing, water recycling, and biodegradable kraft packaging.</p>
+          </div>
+          <div class="why-card reveal">
+            <div class="icon-circle green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+            <h4>Custom Grinding &amp; Blending</h4>
+            <p>Whole bean, fine filter grind, espresso fine, Moka pot, pour-over, or coarse cold brew—prepared to match your requirement.</p>
+          </div>
+        </div>
+
+        <!-- Testimonials (Clearly labeled editable placeholders) -->
+        <div class="section-header-center reveal" style="margin-bottom:32px;">
+          <span class="eyebrow">Partner Feedback</span>
+          <h3 class="section-heading" style="font-size:clamp(1.6rem,3vw,2.2rem);">Client Testimonials</h3>
+          <p class="section-sub" style="font-size:0.9rem;"><em>Sample layout placeholders — replace with verified customer quotes as they are collected.</em></p>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card reveal">
+            <div class="stars" aria-label="5 stars">★★★★★</div>
+            <blockquote>“[Placeholder Testimonial] Replace with verified feedback from a retail or wholesale partner highlighting aroma, consistency, and timely delivery.”</blockquote>
+            <div class="testimonial-author">
+              <strong>Partner Name (Editable)</strong>
+              <span>Café / Retail Buyer • Location</span>
+            </div>
+          </article>
+          <article class="testimonial-card reveal">
+            <div class="stars" aria-label="5 stars">★★★★★</div>
+            <blockquote>“[Placeholder Testimonial] Replace with verified feedback from a corporate or hospitality customer regarding Navira’s 80:20 Filter Coffee or spice blends.”</blockquote>
+            <div class="testimonial-author">
+              <strong>Client Name (Editable)</strong>
+              <span>Hospitality Partner • Location</span>
+            </div>
+          </article>
+          <article class="testimonial-card reveal">
+            <div class="stars" aria-label="5 stars">★★★★★</div>
+            <blockquote>“[Placeholder Testimonial] Replace with verified feedback from a distributor on packaging quality, WhatsApp responsiveness, and estate-direct freshness.”</blockquote>
+            <div class="testimonial-author">
+              <strong>Distributor Name (Editable)</strong>
+              <span>Regional Partner • Location</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         8. BUSINESS INQUIRY FORM
+         ===================================================================== -->
+    <section id="inquiry" class="bg-dark">
+      <div class="container">
+        <div class="inquiry-grid">
+          <div class="inquiry-info reveal">
+            <span class="eyebrow light">Business Inquiry</span>
+            <h3>Request Bulk Quotes, Samples &amp; Product Details</h3>
+            <p>
+              No account or login needed. Complete the form to instantly prepare a structured inquiry
+              and dispatch it directly through <strong>WhatsApp</strong> or your <strong>Email</strong> client.
+            </p>
+
+            <a href="https://wa.me/917975725515" target="_blank" rel="noopener noreferrer" class="direct-channel">
+              <div class="channel-icon wa">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.79 1.48h.01c6.58 0 11.94-5.36 11.94-11.95 0-3.19-1.24-6.19-3.48-8.41ZM12.06 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.71.97.99-3.62-.23-.37a9.88 9.88 0 0 1-1.51-5.24c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.85-9.94 9.85Zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
+              </div>
+              <div>
+                <strong>Direct WhatsApp Inquiry</strong>
+                <span>+91 7975725515</span>
+              </div>
+            </a>
+
+            <a href="mailto:vinyakakv586@gmail.com" class="direct-channel">
+              <div class="channel-icon em">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+              </div>
+              <div>
+                <strong>Corporate Email Desk</strong>
+                <span>vinyakakv586@gmail.com</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="inquiry-form-card reveal">
+            <form id="inquiry-form" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="inq-name">Customer / Company Name *</label>
+                  <input type="text" id="inq-name" placeholder="e.g., Arjun Rao / Fresh Brew Café" required />
+                  <span class="field-error">Please enter your name (min 2 characters).</span>
+                </div>
+                <div class="form-group">
+                  <label for="inq-email">Email Address *</label>
+                  <input type="email" id="inq-email" placeholder="you@company.com" required />
+                  <span class="field-error">Please enter a valid email address.</span>
+                </div>
+                <div class="form-group">
+                  <label for="inq-phone">Phone / WhatsApp Number *</label>
+                  <input type="tel" id="inq-phone" placeholder="+91 98XXXXXXXX" required />
+                  <span class="field-error">Please enter a valid phone number.</span>
+                </div>
+                <div class="form-group">
+                  <label for="inq-qty">Quantity Required *</label>
+                  <input type="text" id="inq-qty" placeholder="e.g., 10 kg, 50 packs, sample kit" required />
+                  <span class="field-error">Please specify your required quantity.</span>
+                </div>
+                <div class="form-group full">
+                  <label for="inq-product">Product Interested In *</label>
+                  <select id="inq-product" required></select>
+                  <span class="field-error">Please select a product or custom range.</span>
+                </div>
+                <div class="form-group full">
+                  <label for="inq-message">Message / Specifications *</label>
+                  <textarea id="inq-message" placeholder="Share preferred pack size, grind type, delivery location, or business inquiry details..." required></textarea>
+                  <span class="field-error">Please add a short message (min 8 characters).</span>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-whatsapp">Send via WhatsApp</button>
+                <button type="button" class="btn btn-dark" id="btn-send-email">Send via Email</button>
+              </div>
+              <div class="form-feedback" id="form-feedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         9. CONTACT US & GOOGLE MAPS
+         ===================================================================== -->
+    <section id="contact" class="bg-cream">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <span class="eyebrow">Contact Us</span>
+          <h2 class="section-heading">Visit or Reach Our Kodagu Headquarters</h2>
+          <p class="section-sub">
+            Connect with NAVIRA SPICES &amp; FOOD PRODUCTS PRIVATE LIMITED for retail orders,
+            wholesale supply, partnerships, and origin directions.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card reveal">
+            <div class="contact-row">
+              <div class="icon-circle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+              <div>
+                <strong>Company Address</strong>
+                <p>NAVIRA SPICES &amp; FOOD PRODUCTS PRIVATE LIMITED<br />Shanivarsanthe, Somvarpet (TQ), Kodagu (District), Karnataka - 571235, India</p>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <div class="icon-circle green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+              <div>
+                <strong>WhatsApp / Phone</strong>
+                <p><a href="https://wa.me/917975725515" target="_blank" rel="noopener noreferrer">+91 7975725515</a></p>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <div class="icon-circle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div>
+              <div>
+                <strong>Email Address</strong>
+                <p><a href="mailto:vinyakakv586@gmail.com">vinyakakv586@gmail.com</a></p>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;">
+              <a href="https://www.google.com/maps/search/?api=1&query=Shanivarsanthe%2C+Somvarpet%2C+Kodagu%2C+Karnataka+571235" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm">Open in Google Maps ↗</a>
+              <a href="https://wa.me/917975725515" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Chat on WhatsApp</a>
+            </div>
+          </div>
+
+          <div class="map-frame reveal">
+            <iframe
+              title="NAVIRA Spices &amp; Food Products Location Map - Shanivarsanthe, Somvarpet, Kodagu"
+              src="https://www.google.com/maps?q=Shanivarsanthe,+Somvarpet,+Kodagu,+Karnataka+571235&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Corporate Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="nav-brand">
+            <img src="images/logo.png" alt="Navira Logo" class="nav-logo" />
+            <div class="nav-brand-text">
+              <span class="nav-brand-name" style="color:#fff;">NAVIRA</span>
+              <span class="nav-brand-sub">Spices &amp; Food Products Pvt. Ltd.</span>
+            </div>
+          </a>
+          <p>
+            NAVIRA SPICES &amp; FOOD PRODUCTS PRIVATE LIMITED — single-origin Coorg coffee,
+            artisan blends, and natural Western Ghats spice heritage crafted in Kodagu, Karnataka.
+          </p>
+        </div>
+
+        <div>
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#products">Our Products</a></li>
+            <li><a href="#manufacturing">Manufacturing Process</a></li>
+            <li><a href="#quality">Quality Assurance</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Explore</h4>
+          <ul class="footer-links">
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#why-us">Why Choose Us</a></li>
+            <li><a href="#inquiry">Business Inquiry</a></li>
+            <li><a href="#contact">Contact &amp; Map</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Direct Contact</h4>
+          <ul class="footer-links">
+            <li>Shanivarsanthe, Somvarpet (TQ),<br />Kodagu, Karnataka - 571235</li>
+            <li><a href="https://wa.me/917975725515" target="_blank" rel="noopener noreferrer">+91 7975725515</a></li>
+            <li><a href="mailto:vinyakakv586@gmail.com">vinyakakv586@gmail.com</a></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&query=Shanivarsanthe%2C+Somvarpet%2C+Kodagu%2C+Karnataka+571235" target="_blank" rel="noopener noreferrer">Google Maps Directions ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="current-year">2026</span> NAVIRA SPICES &amp; FOOD PRODUCTS PRIVATE LIMITED. All rights reserved.</span>
+        <span>Kodagu (Coorg), Karnataka, India</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/917975725515?text=Hello%20Navira%20Spices%20%26%20Food%20Products%2C%20I%20would%20like%20to%20connect%20with%20your%20team."
+     class="floating-wa" target="_blank" rel="noopener noreferrer" aria-label="Chat with Navira on WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.79 1.48h.01c6.58 0 11.94-5.36 11.94-11.95 0-3.19-1.24-6.19-3.48-8.41ZM12.06 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.71.97.99-3.62-.23-.37a9.88 9.88 0 0 1-1.51-5.24c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.85-9.94 9.85Zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
+  </a>
+
+  <!-- Back to Top Button -->
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- Product Detail Modal -->
+  <div class="modal" id="product-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Product details">
+    <div class="modal-backdrop" id="product-modal-backdrop"></div>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="product-modal-close" aria-label="Close product details">&times;</button>
+      <div id="product-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Gallery Lightbox Modal -->
+  <div class="modal" id="lightbox-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Image lightbox">
+    <div class="modal-backdrop" id="lightbox-backdrop"></div>
+    <button type="button" class="modal-close" id="lightbox-close" aria-label="Close image view">&times;</button>
+    <button type="button" class="lightbox-btn lightbox-prev" id="lightbox-prev" aria-label="Previous image">‹</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="" />
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+    <button type="button" class="lightbox-btn lightbox-next" id="lightbox-next" aria-label="Next image">›</button>
+  </div>
+
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
