@@ -1197,6 +1197,48 @@ section {
   margin-bottom: 16px;
 }
 
+.card-variant-wrap {
+  margin-bottom: 16px;
+}
+
+.card-variant-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--text-muted);
+  margin-bottom: 7px;
+}
+
+.card-variant-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.card-variant-btn {
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.card-variant-btn:hover {
+  border-color: var(--accent-caramel);
+  color: var(--accent-caramel-dark);
+}
+
+.card-variant-btn.active {
+  background: var(--bg-espresso);
+  border-color: var(--bg-espresso);
+  color: #fff;
+}
+
 .spec-pill {
   font-size: 0.75rem;
   padding: 4px 10px;

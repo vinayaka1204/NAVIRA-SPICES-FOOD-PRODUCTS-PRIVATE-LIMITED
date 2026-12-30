@@ -1,19 +1,22 @@
 /* ==========================================================================
    NAVIRA SPICES & FOOD PRODUCTS PRIVATE LIMITED
-   Interactive Corporate Website Controller
+   Interactive Corporate Website Controller (5-Product Streamlined Catalogue)
    ========================================================================== */
 
 (() => {
   'use strict';
 
   // State
-  let activeCategory = 'All';
+  let activeCategory = 'All Products';
   let searchQuery = '';
-  let sortMode = 'featured';
   let filteredProducts = [...NAVIRA_PRODUCTS];
+  const selectedVariantByProduct = {};
+  NAVIRA_PRODUCTS.forEach(p => {
+    selectedVariantByProduct[p.id] = p.varieties[0]?.id || '';
+  });
+
   let activeModalIndex = -1;
   let selectedSize = '';
-  let selectedGrind = '';
 
   let activeGalleryCat = 'All';
   let filteredGallery = [...NAVIRA_GALLERY];
@@ -28,6 +31,11 @@
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
+  const getActiveVariant = (p) => {
+    const vid = selectedVariantByProduct[p.id];
+    return p.varieties.find(v => v.id === vid) || p.varieties[0];
+  };
+
   const buildWhatsAppUrl = (message) =>
     `https://wa.me/${NAVIRA_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
 
@@ -39,12 +47,8 @@
   // --------------------------------------------------------------------------
   window.addEventListener('load', () => {
     const loader = $('#page-loader');
-    if (loader) {
-      setTimeout(() => loader.classList.add('hidden'), 260);
-    }
+    if (loader) setTimeout(() => loader.classList.add('hidden'), 260);
   });
-
-  // Fallback in case load event takes long due to external images
   setTimeout(() => {
     const loader = $('#page-loader');
     if (loader) loader.classList.add('hidden');
@@ -68,12 +72,9 @@
     if (navbar) navbar.classList.toggle('scrolled', scrollY > 48);
     if (backToTop) backToTop.classList.toggle('show', scrollY > 520);
 
-    // Highlight active section
     let currentId = sections[0]?.id || 'home';
     for (const sec of sections) {
-      if (sec.getBoundingClientRect().top <= 160) {
-        currentId = sec.id;
-      }
+      if (sec.getBoundingClientRect().top <= 160) currentId = sec.id;
     }
     navLinks.forEach(a => {
       a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
@@ -83,11 +84,9 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  if (backToTop) {
-    backToTop.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  }
+  backToTop?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 
   // --------------------------------------------------------------------------
   // Mobile Drawer
@@ -102,18 +101,16 @@
     drawer.classList.toggle('open', open);
     drawer.setAttribute('aria-hidden', String(!open));
     document.body.style.overflow = open ? 'hidden' : '';
-    if (openDrawerBtn) openDrawerBtn.setAttribute('aria-expanded', String(open));
+    openDrawerBtn?.setAttribute('aria-expanded', String(open));
   }
 
   openDrawerBtn?.addEventListener('click', () => toggleDrawer(true));
   closeDrawerBtn?.addEventListener('click', () => toggleDrawer(false));
   drawerBackdrop?.addEventListener('click', () => toggleDrawer(false));
-  $$('.drawer-links a').forEach(link => {
-    link.addEventListener('click', () => toggleDrawer(false));
-  });
+  $$('.drawer-links a').forEach(link => link.addEventListener('click', () => toggleDrawer(false)));
 
   // --------------------------------------------------------------------------
-  // Scroll Reveal Animations & Animated Counters
+  // Scroll Reveal & Animated Counters
   // --------------------------------------------------------------------------
   const revealObserver = new IntersectionObserver((entries, obs) => {
     entries.forEach(entry => {
@@ -122,7 +119,7 @@
         obs.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+  }, { threshold: 0.1, rootMargin: '0px 0px -20px 0px' });
 
   function observeReveals(root = document) {
     $$('.reveal:not(.visible)', root).forEach(el => revealObserver.observe(el));
@@ -135,7 +132,7 @@
       const el = entry.target;
       const target = Number(el.dataset.target || 0);
       const suffix = el.dataset.suffix || '';
-      const duration = 1300;
+      const duration = 1200;
       const start = performance.now();
 
       function tick(now) {
@@ -152,20 +149,17 @@
   $$('.stat-num[data-target]').forEach(el => counterObserver.observe(el));
 
   // --------------------------------------------------------------------------
-  // Product Catalog Rendering & Filtering
+  // 5-Product Catalogue Rendering, Category Filters & Search
   // --------------------------------------------------------------------------
   const productsGrid = $('#products-grid');
   const productCountEl = $('#product-count');
   const catTabsWrap = $('#category-tabs');
   const searchInput = $('#product-search');
-  const sortSelect = $('#product-sort');
   const inquiryProductSelect = $('#inq-product');
-
-  const categories = ['All', ...new Set(NAVIRA_PRODUCTS.map(p => p.category))];
 
   function renderCategoryTabs() {
     if (!catTabsWrap) return;
-    catTabsWrap.innerHTML = categories.map(cat => `
+    catTabsWrap.innerHTML = NAVIRA_CATEGORIES.map(cat => `
       <button type="button" class="cat-tab ${cat === activeCategory ? 'active' : ''}" data-category="${esc(cat)}">
         ${esc(cat)}
       </button>
@@ -183,10 +177,15 @@
   function populateInquirySelect() {
     if (!inquiryProductSelect) return;
     const opts = [
-      '<option value="">Select a product or range...</option>',
-      '<option value="Bulk Spices & Food Products (Custom Order)">Bulk Spices &amp; Food Products (Custom Order)</option>',
-      '<option value="Private Label / Corporate Supply">Private Label / Corporate Supply</option>',
-      ...NAVIRA_PRODUCTS.map(p => `<option value="${esc(p.name)}">${esc(p.name)} — ${esc(p.origin)}</option>`)
+      '<option value="">Select a product or variety...</option>',
+      '<option value="Cardamom – Green Cardamom">Cardamom – Green Cardamom</option>',
+      '<option value="Cardamom – White Cardamom">Cardamom – White Cardamom</option>',
+      '<option value="Black Pepper – Bold Black Pepper (Large Size)">Black Pepper – Bold Black Pepper (Large Size)</option>',
+      '<option value="Black Pepper – Standard Black Pepper (Small Size)">Black Pepper – Standard Black Pepper (Small Size)</option>',
+      '<option value="Natural Honey">Natural Honey</option>',
+      '<option value="Coorg Arabica Coffee Beans">Coorg Arabica Coffee Beans</option>',
+      '<option value="Coorg Robusta Coffee Beans">Coorg Robusta Coffee Beans</option>',
+      '<option value="Bulk Spices / Mixed Order">Bulk Spices / Mixed Order</option>'
     ];
     inquiryProductSelect.innerHTML = opts.join('');
   }
@@ -194,33 +193,33 @@
   function applyProductFilters() {
     const q = searchQuery.trim().toLowerCase();
     filteredProducts = NAVIRA_PRODUCTS.filter(p => {
-      const catOk = activeCategory === 'All' || p.category === activeCategory;
+      const catOk = activeCategory === 'All Products' || p.category === activeCategory;
+      const variantText = p.varieties.map(v => `${v.name} ${v.description} ${v.notes}`).join(' ');
       const textOk = !q ||
         p.name.toLowerCase().includes(q) ||
-        p.origin.toLowerCase().includes(q) ||
-        p.notes.toLowerCase().includes(q) ||
         p.category.toLowerCase().includes(q) ||
-        p.description.toLowerCase().includes(q);
+        p.origin.toLowerCase().includes(q) ||
+        p.description.toLowerCase().includes(q) ||
+        variantText.toLowerCase().includes(q);
       return catOk && textOk;
     });
-
-    if (sortMode === 'price-asc') {
-      filteredProducts.sort((a, b) => a.price - b.price);
-    } else if (sortMode === 'price-desc') {
-      filteredProducts.sort((a, b) => b.price - a.price);
-    } else if (sortMode === 'rating') {
-      filteredProducts.sort((a, b) => b.rating - a.rating);
-    } else if (sortMode === 'name') {
-      filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
-    }
-
     renderProducts();
+  }
+
+  function buildProductWaMessage(p, v, size) {
+    return `Hello Navira Spices & Food Products,\n\n` +
+      `I would like to inquire about:\n` +
+      `• Product: ${p.name}\n` +
+      `• Variety / Grade: ${v.name}\n` +
+      `• Origin: ${p.origin}\n` +
+      (size ? `• Pack Size: ${size}\n` : '') +
+      `\nPlease share pricing, availability, and delivery details.`;
   }
 
   function renderProducts() {
     if (!productsGrid) return;
     if (productCountEl) {
-      productCountEl.textContent = `Showing ${filteredProducts.length} of ${NAVIRA_PRODUCTS.length} verified products`;
+      productCountEl.textContent = `Showing ${filteredProducts.length} of ${NAVIRA_PRODUCTS.length} main products`;
     }
 
     if (filteredProducts.length === 0) {
@@ -232,7 +231,7 @@
         </div>
       `;
       $('#reset-filters-btn')?.addEventListener('click', () => {
-        activeCategory = 'All';
+        activeCategory = 'All Products';
         searchQuery = '';
         if (searchInput) searchInput.value = '';
         renderCategoryTabs();
@@ -242,56 +241,59 @@
     }
 
     productsGrid.innerHTML = filteredProducts.map((p, idx) => {
-      const waMsg = `Hello Navira Spices & Food Products,\n\nI would like to inquire about:\n• Product: ${p.name}\n• Category: ${p.category}\n• Origin: ${p.origin}\n• Available Sizes: ${p.sizes.join(', ')}\n\nPlease share pricing, MOQ, and delivery details.`;
-      const isSpice = p.category === 'Whole Spices';
-      const isHoney = p.category === 'Natural Honey';
-      const hasPrice = p.price > 0;
-      const discount = hasPrice && p.originalPrice > p.price
-        ? Math.round(((p.originalPrice - p.price) / p.originalPrice) * 100)
-        : 0;
-      const fallbackImg = isHoney ? 'images/honey_jars.jpg' : isSpice ? 'images/white_cardamom_bowl.jpg' : 'images/white_cardamom_pack.jpg';
-      const badgeClass = isHoney ? 'badge-gold' : isSpice ? 'badge-green' : 'badge-dark';
+      const v = getActiveVariant(p);
+      const badgeClass = p.category === 'Natural Honey'
+        ? 'badge-gold'
+        : p.category === 'Whole Spices'
+          ? 'badge-green'
+          : 'badge-dark';
+      const hasMultiple = p.varieties.length > 1;
+      const waMsg = buildProductWaMessage(p, v, p.sizes[0]);
 
       return `
-        <article class="product-card reveal" style="transition-delay:${Math.min(idx % 6, 5) * 55}ms">
+        <article class="product-card reveal" data-product-card="${esc(p.id)}" style="transition-delay:${idx * 60}ms">
           <div class="product-img-wrap">
-            <img src="${esc(p.imageUrl)}" alt="${esc(p.name)}" loading="lazy"
-                 onerror="this.onerror=null;this.src='${fallbackImg}';" />
+            <img src="${esc(v.imageUrl)}" alt="${esc(v.name)}" loading="lazy" class="card-main-img" />
             <div class="product-badges">
               <span class="badge ${badgeClass}">${esc(p.category)}</span>
-              ${discount > 0 ? `<span class="badge badge-gold">${discount}% OFF</span>` : ''}
+              <span class="badge badge-dark">${esc(p.badgeLabel)}</span>
             </div>
           </div>
           <div class="product-body">
             <div class="product-origin-row">
               <span>${esc(p.origin)}</span>
-              ${p.rating > 0
-                ? `<span class="product-rating" aria-label="Rated ${p.rating} out of 5">★ ${p.rating.toFixed(1)} <span>(${p.reviewCount})</span></span>`
-                : `<span class="product-rating" style="color:var(--accent-forest);font-size:0.74rem;text-transform:uppercase;letter-spacing:0.06em;">100% Natural</span>`
-              }
+              <span class="product-rating" style="color:var(--accent-forest);font-size:0.74rem;text-transform:uppercase;letter-spacing:0.06em;">${esc(v.form)}</span>
             </div>
             <h3 class="product-title">${esc(p.name)}</h3>
-            <p class="product-desc">${esc(p.description)}</p>
-            <div class="product-specs-mini">
-              <span class="spec-pill">${esc(p.roastLevel)}</span>
-              ${isHoney
-                ? `<span class="spec-pill">Natural Honey</span>`
-                : isSpice
-                  ? `<span class="spec-pill">Pure Whole Spice</span>`
-                  : `<span class="spec-pill">Chicory: ${esc(p.chicory)}</span>`
-              }
-              <span class="spec-pill">${esc(p.sizes[0])}–${esc(p.sizes[p.sizes.length - 1])}</span>
-            </div>
+            <p class="product-desc card-desc-text">${esc(v.description)}</p>
+
+            ${hasMultiple ? `
+              <div class="card-variant-wrap">
+                <span class="card-variant-label">${esc(p.variantLabel)}</span>
+                <div class="card-variant-row" role="group" aria-label="${esc(p.variantLabel)} for ${esc(p.name)}">
+                  ${p.varieties.map(opt => `
+                    <button type="button"
+                      class="card-variant-btn ${opt.id === v.id ? 'active' : ''}"
+                      data-prod-id="${esc(p.id)}"
+                      data-var-id="${esc(opt.id)}">
+                      ${esc(opt.shortLabel)}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            ` : `
+              <div class="product-specs-mini">
+                ${p.sizes.map(s => `<span class="spec-pill">${esc(s)}</span>`).join('')}
+              </div>
+            `}
+
             <div class="product-footer">
               <div class="product-price">
-                ${hasPrice
-                  ? `<span class="price-current">₹${p.price}</span>${p.originalPrice > p.price ? `<span class="price-original">₹${p.originalPrice}</span>` : ''}`
-                  : `<span class="price-current" style="font-size:1.05rem;color:var(--accent-caramel-dark);">Price on Inquiry</span>`
-                }
+                <span class="price-current" style="font-size:1.05rem;color:var(--accent-caramel-dark);">Price on Inquiry</span>
               </div>
               <div class="product-card-actions">
                 <button type="button" class="btn btn-outline btn-sm" data-view-id="${esc(p.id)}">Details</button>
-                <a class="btn btn-whatsapp btn-sm" href="${esc(buildWhatsAppUrl(waMsg))}" target="_blank" rel="noopener noreferrer" aria-label="Inquire about ${esc(p.name)} on WhatsApp">
+                <a class="btn btn-whatsapp btn-sm card-wa-link" href="${esc(buildWhatsAppUrl(waMsg))}" target="_blank" rel="noopener noreferrer" aria-label="Inquire about ${esc(v.name)} on WhatsApp">
                   WhatsApp
                 </a>
               </div>
@@ -300,6 +302,33 @@
         </article>
       `;
     }).join('');
+
+    // Wire variety/grade selectors on cards (smooth instant swap of image, desc, form & WhatsApp link)
+    $$('.card-variant-btn', productsGrid).forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pid = btn.dataset.prodId;
+        const vid = btn.dataset.varId;
+        const product = NAVIRA_PRODUCTS.find(item => item.id === pid);
+        if (!product) return;
+        selectedVariantByProduct[pid] = vid;
+        const variant = getActiveVariant(product);
+        const card = btn.closest('.product-card');
+        if (!card) return;
+
+        $$('.card-variant-btn', card).forEach(b => b.classList.toggle('active', b === btn));
+        const img = $('.card-main-img', card);
+        if (img) {
+          img.src = variant.imageUrl;
+          img.alt = variant.name;
+        }
+        const desc = $('.card-desc-text', card);
+        if (desc) desc.textContent = variant.description;
+        const formTag = $('.product-rating', card);
+        if (formTag) formTag.textContent = variant.form;
+        const waLink = $('.card-wa-link', card);
+        if (waLink) waLink.href = buildWhatsAppUrl(buildProductWaMessage(product, variant, product.sizes[0]));
+      });
+    });
 
     $$('[data-view-id]', productsGrid).forEach(btn => {
       btn.addEventListener('click', () => {
@@ -316,11 +345,6 @@
     applyProductFilters();
   });
 
-  sortSelect?.addEventListener('change', (e) => {
-    sortMode = e.target.value;
-    applyProductFilters();
-  });
-
   // --------------------------------------------------------------------------
   // Product Detail Modal
   // --------------------------------------------------------------------------
@@ -333,8 +357,6 @@
     if (!p || !productModal || !productModalBody) return;
 
     selectedSize = p.sizes[0] || '';
-    selectedGrind = p.grinds[0] || '';
-
     renderProductModalContent(p);
     const dialog = $('.modal-dialog', productModal);
     if (dialog) dialog.scrollTop = 0;
@@ -344,61 +366,59 @@
   }
 
   function renderProductModalContent(p) {
-    const isSpice = p.category === 'Whole Spices';
-    const isHoney = p.category === 'Natural Honey';
-    const isNaturalFood = isSpice || isHoney;
-    const hasPrice = p.price > 0;
-    const updateActionLinks = () => {
+    const v = getActiveVariant(p);
+
+    const updateModalLinks = () => {
+      const currentV = getActiveVariant(p);
       const waBtn = $('#modal-wa-btn');
       const emBtn = $('#modal-em-btn');
-      const priceLine = hasPrice ? `• Listed Price: ₹${p.price}\n` : `• Pricing: Request Quote\n`;
-      const msg = `Hello Navira Spices & Food Products,\n\nI am interested in ordering:\n• Product: ${p.name}\n• Origin: ${p.origin}\n• Pack Size: ${selectedSize}\n• Variant/Form: ${selectedGrind}\n${priceLine}\nPlease share availability, bulk pricing, and dispatch details.`;
+      const msg = buildProductWaMessage(p, currentV, selectedSize);
       if (waBtn) waBtn.href = buildWhatsAppUrl(msg);
-      if (emBtn) emBtn.href = buildMailtoUrl(`Product Inquiry - ${p.name}`, msg);
+      if (emBtn) emBtn.href = buildMailtoUrl(`Product Inquiry - ${p.name} (${currentV.name})`, msg);
     };
+
+    const specEntries = Object.entries(p.specs || {});
 
     productModalBody.innerHTML = `
       <div class="product-modal-grid">
         <div class="product-modal-img">
-          <img src="${esc(p.imageUrl)}" alt="${esc(p.name)}" onerror="this.onerror=null;this.src='${isHoney ? 'images/honey_jars.jpg' : 'images/white_cardamom_pack.jpg'}';" />
+          <img id="modal-main-img" src="${esc(v.imageUrl)}" alt="${esc(v.name)}" />
         </div>
         <div class="product-modal-body">
           <span class="eyebrow" style="margin-bottom:8px;">${esc(p.category)} • ${esc(p.origin)}</span>
-          <h2 style="font-family:var(--font-serif);font-size:1.75rem;line-height:1.2;margin-bottom:10px;">${esc(p.name)}</h2>
-          <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
-            ${hasPrice
-              ? `<span class="price-current" style="font-size:1.6rem;">₹${p.price}</span>${p.originalPrice > p.price ? `<span class="price-original" style="font-size:1rem;">₹${p.originalPrice}</span>` : ''}`
-              : `<span class="price-current" style="font-size:1.25rem;color:var(--accent-caramel-dark);">Price on Inquiry</span>`
-            }
-            ${p.rating > 0
-              ? `<span style="font-weight:700;font-size:0.9rem;">★ ${p.rating.toFixed(1)} (${p.reviewCount} reviews)</span>`
-              : `<span style="font-weight:700;font-size:0.82rem;color:var(--accent-forest);text-transform:uppercase;letter-spacing:0.06em;">${isHoney ? 'Natural Honey' : '100% Natural Spice'}</span>`
-            }
-          </div>
-          <p style="color:var(--text-secondary);font-size:0.95rem;line-height:1.65;">${esc(p.description)}</p>
+          <h2 style="font-family:var(--font-serif);font-size:1.75rem;line-height:1.2;margin-bottom:6px;">${esc(p.name)}</h2>
+          <p id="modal-variant-title" style="font-weight:700;color:var(--accent-caramel-dark);font-size:0.95rem;margin-bottom:12px;">${esc(v.name)}</p>
+          <p id="modal-variant-desc" style="color:var(--text-secondary);font-size:0.94rem;line-height:1.65;">${esc(v.description)}</p>
 
           <div class="modal-specs">
-            <div class="modal-spec-box"><small>Origin</small><strong>${esc(p.origin)}</strong></div>
-            <div class="modal-spec-box"><small>${isNaturalFood ? 'Grade / Type' : 'Roast / Type'}</small><strong>${esc(p.roastLevel)}</strong></div>
-            <div class="modal-spec-box"><small>${isNaturalFood ? 'Purity' : 'Chicory Ratio'}</small><strong>${isHoney ? '100% Pure Raw' : isSpice ? '100% Natural Whole' : esc(p.chicory)}</strong></div>
-            <div class="modal-spec-box"><small>${isNaturalFood ? 'Aroma Notes' : 'Tasting Notes'}</small><strong>${esc(p.notes)}</strong></div>
+            ${specEntries.map(([k, val]) => `
+              <div class="modal-spec-box"><small>${esc(k)}</small><strong>${esc(val)}</strong></div>
+            `).join('')}
+            <div class="modal-spec-box"><small>Notes / Profile</small><strong id="modal-variant-notes">${esc(v.notes)}</strong></div>
+            <div class="modal-spec-box"><small>Form</small><strong id="modal-variant-form">${esc(v.form)}</strong></div>
           </div>
 
-          <span class="option-label">Available Pack Sizes</span>
+          ${p.varieties.length > 1 ? `
+            <span class="option-label">${esc(p.variantLabel)}</span>
+            <div class="option-pills" id="modal-varieties">
+              ${p.varieties.map(opt => `
+                <button type="button" class="option-pill ${opt.id === v.id ? 'selected' : ''}" data-vid="${esc(opt.id)}">
+                  ${esc(opt.name)}
+                </button>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <span class="option-label">Packaging Options</span>
           <div class="option-pills" id="modal-sizes">
             ${p.sizes.map(s => `<button type="button" class="option-pill ${s === selectedSize ? 'selected' : ''}" data-size="${esc(s)}">${esc(s)}</button>`).join('')}
           </div>
 
-          <span class="option-label">${isNaturalFood ? 'Available Form' : 'Available Grind / Form'}</span>
-          <div class="option-pills" id="modal-grinds">
-            ${p.grinds.map(g => `<button type="button" class="option-pill ${g === selectedGrind ? 'selected' : ''}" data-grind="${esc(g)}">${esc(g)}</button>`).join('')}
-          </div>
-
-          <p style="font-size:0.78rem;color:var(--text-muted);margin-top:14px;">
-            Packaging: ${isHoney ? 'Sealed transparent glass jars &amp; bulk food-grade containers on inquiry.' : isSpice ? 'Sealed aroma-lock retail pouches &amp; bulk sacks available on inquiry.' : 'Eco-friendly kraft / sealed barrier pack (bulk &amp; custom B2B packaging on inquiry).'}
+          <p style="font-size:0.78rem;color:var(--text-muted);margin-top:12px;">
+            ${esc(p.packaging)}
           </p>
 
-          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;">
             <a id="modal-wa-btn" class="btn btn-whatsapp btn-sm" target="_blank" rel="noopener noreferrer">Inquire on WhatsApp</a>
             <a id="modal-em-btn" class="btn btn-dark btn-sm">Send Email Inquiry</a>
           </div>
@@ -411,31 +431,41 @@
       </div>
     `;
 
-    updateActionLinks();
+    updateModalLinks();
+
+    $$('#modal-varieties .option-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedVariantByProduct[p.id] = btn.dataset.vid;
+        const nv = getActiveVariant(p);
+        $$('#modal-varieties .option-pill').forEach(b => b.classList.toggle('selected', b === btn));
+        const img = $('#modal-main-img');
+        if (img) { img.src = nv.imageUrl; img.alt = nv.name; }
+        const vt = $('#modal-variant-title');
+        if (vt) vt.textContent = nv.name;
+        const vd = $('#modal-variant-desc');
+        if (vd) vd.textContent = nv.description;
+        const vn = $('#modal-variant-notes');
+        if (vn) vn.textContent = nv.notes;
+        const vf = $('#modal-variant-form');
+        if (vf) vf.textContent = nv.form;
+        updateModalLinks();
+        renderProducts();
+      });
+    });
 
     $$('#modal-sizes .option-pill').forEach(btn => {
       btn.addEventListener('click', () => {
         selectedSize = btn.dataset.size;
         $$('#modal-sizes .option-pill').forEach(b => b.classList.toggle('selected', b === btn));
-        updateActionLinks();
-      });
-    });
-
-    $$('#modal-grinds .option-pill').forEach(btn => {
-      btn.addEventListener('click', () => {
-        selectedGrind = btn.dataset.grind;
-        $$('#modal-grinds .option-pill').forEach(b => b.classList.toggle('selected', b === btn));
-        updateActionLinks();
+        updateModalLinks();
       });
     });
 
     $('#modal-prev-btn')?.addEventListener('click', () => {
-      const nextIdx = (activeModalIndex - 1 + filteredProducts.length) % filteredProducts.length;
-      openProductModal(nextIdx);
+      openProductModal((activeModalIndex - 1 + filteredProducts.length) % filteredProducts.length);
     });
     $('#modal-next-btn')?.addEventListener('click', () => {
-      const nextIdx = (activeModalIndex + 1) % filteredProducts.length;
-      openProductModal(nextIdx);
+      openProductModal((activeModalIndex + 1) % filteredProducts.length);
     });
   }
 
@@ -553,7 +583,6 @@
     openLightbox((activeLightboxIndex + 1) % filteredGallery.length);
   });
 
-  // Global keyboard support for modals
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
       closeProductModal();
@@ -567,7 +596,7 @@
   });
 
   // --------------------------------------------------------------------------
-  // Business Inquiry Form (Real WhatsApp & Email Dispatch — No Fake Submit)
+  // Business Inquiry Form (Real WhatsApp & Email Dispatch)
   // --------------------------------------------------------------------------
   const form = $('#inquiry-form');
   const feedback = $('#form-feedback');
@@ -621,7 +650,7 @@
     }
     const text = composeInquiryText(data);
     window.open(buildWhatsAppUrl(text), '_blank', 'noopener,noreferrer');
-    showFeedback('Your verified inquiry has been prepared and opened in WhatsApp (+91 7975725515). Click Send in WhatsApp to complete delivery.');
+    showFeedback('Your inquiry has been prepared and opened in WhatsApp (+91 7975725515). Click Send in WhatsApp to complete delivery.');
   });
 
   $('#btn-send-email')?.addEventListener('click', () => {
@@ -636,11 +665,9 @@
     showFeedback('Your default email client has been opened with a pre-filled inquiry to vinyakakv586@gmail.com.');
   });
 
-  // Footer year
   const yearEl = $('#current-year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  // Initialize
   renderCategoryTabs();
   populateInquirySelect();
   applyProductFilters();
