@@ -321,6 +321,8 @@
     selectedGrind = p.grinds[0] || '';
 
     renderProductModalContent(p);
+    const dialog = $('.modal-dialog', productModal);
+    if (dialog) dialog.scrollTop = 0;
     productModal.classList.add('open');
     productModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';

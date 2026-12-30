@@ -1914,6 +1914,7 @@ section {
   align-items: center;
   justify-content: center;
   padding: 20px;
+  overflow-y: auto;
 }
 
 .modal.open {
@@ -1921,7 +1922,7 @@ section {
 }
 
 .modal-backdrop {
-  position: absolute;
+  position: fixed;
   inset: 0;
   background: rgba(18, 11, 9, 0.78);
   backdrop-filter: blur(8px);
@@ -1931,8 +1932,9 @@ section {
   position: relative;
   z-index: 1;
   width: min(940px, 100%);
-  max-height: 92vh;
+  max-height: 88vh;
   overflow-y: auto;
+  margin: auto;
   background: var(--bg-card);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
@@ -1967,7 +1969,7 @@ section {
 
 .product-modal-img {
   background: var(--bg-soft);
-  min-height: 360px;
+  min-height: 300px;
 }
 
 .product-modal-img img {
@@ -1977,7 +1979,7 @@ section {
 }
 
 .product-modal-body {
-  padding: 34px;
+  padding: 28px 32px;
 }
 
 .modal-specs {
