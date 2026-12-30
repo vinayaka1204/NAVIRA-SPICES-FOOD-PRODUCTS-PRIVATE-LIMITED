@@ -16,6 +16,24 @@ const NAVIRA_CONFIG = {
 const NAVIRA_PRODUCTS = [
   // --- Flagship Spices & Natural Honey ---
   {
+    id: '2',
+    name: 'Green Cardamom',
+    category: 'Whole Spices',
+    origin: 'Coorg, Kodagu',
+    roastLevel: 'Whole Natural Spice',
+    price: 0,
+    originalPrice: 0,
+    rating: 0,
+    reviewCount: 0,
+    chicory: '0%',
+    notes: 'Sweet Floral, Citrus, Aromatic',
+    isArtisanal: true,
+    description: 'Premium Green Cardamom pods sourced from shade-grown spice estates in Coorg (Kodagu), Western Ghats. Cleaned and sorted for vibrant color, rich natural aroma, and retail or bulk supply.',
+    imageUrl: 'images/cardamom.jpg',
+    sizes: ['100g', '250g', '500g', '1kg', 'Bulk'],
+    grinds: ['Whole Pods', 'Decorticated Seeds']
+  },
+  {
     id: '22',
     name: 'White Cardamom',
     category: 'Whole Spices',
@@ -28,28 +46,10 @@ const NAVIRA_PRODUCTS = [
     chicory: '0%',
     notes: 'Sweet Floral, Subtle Citrus, Delicate Aroma',
     isArtisanal: true,
-    description: 'Premium bleached white cardamom pods carefully selected and cleaned from Western Ghats estates. Mild, refined aroma ideal for fine culinary use, desserts, bakery products, retail jars, and bulk export supply.',
+    description: 'Premium White Cardamom pods carefully selected and cleaned from Western Ghats estates. Mild, refined aroma ideal for fine culinary use, desserts, bakery products, retail jars, and bulk export supply.',
     imageUrl: 'images/white_cardamom_bowl.jpg',
     sizes: ['100g', '250g', '500g', '1kg', 'Bulk'],
     grinds: ['Whole Pods', 'Decorticated Seeds', 'Fine Powder']
-  },
-  {
-    id: '2',
-    name: 'Cardamom',
-    category: 'Whole Spices',
-    origin: 'Coorg, Kodagu',
-    roastLevel: 'Whole Natural Spice',
-    price: 0,
-    originalPrice: 0,
-    rating: 0,
-    reviewCount: 0,
-    chicory: '0%',
-    notes: 'Sweet Floral, Citrus, Aromatic',
-    isArtisanal: true,
-    description: 'Aromatic whole green cardamom pods sourced from shade-grown spice estates in Coorg (Kodagu), Western Ghats. Cleaned and sorted for vibrant color, rich natural aroma, and retail or bulk supply.',
-    imageUrl: 'images/cardamom.jpg',
-    sizes: ['100g', '250g', '500g', '1kg', 'Bulk'],
-    grinds: ['Whole Pods', 'Decorticated Seeds']
   },
   {
     id: '21',
@@ -64,14 +64,14 @@ const NAVIRA_PRODUCTS = [
     chicory: '0%',
     notes: 'Warm Pungency, Woody, Crisp',
     isArtisanal: true,
-    description: 'Bold, sun-dried whole black peppercorns cultivated under natural tree canopy in Kodagu, Karnataka. Ideal for culinary use, retail packs, food processing, and bulk wholesale supply.',
+    description: 'Bold, sun-dried whole Black Pepper cultivated under natural tree canopy in Kodagu, Karnataka. Ideal for culinary use, retail packs, food processing, and bulk wholesale supply.',
     imageUrl: 'images/black_pepper.jpg',
     sizes: ['100g', '250g', '500g', '1kg', 'Bulk'],
     grinds: ['Whole Peppercorns', 'Coarse Cracked', 'Fine Powder']
   },
   {
     id: '23',
-    name: 'Pure Natural Honey',
+    name: 'Natural Honey',
     category: 'Natural Honey',
     origin: 'Coorg Forests, Kodagu',
     roastLevel: 'Raw Golden Honey',
@@ -82,7 +82,7 @@ const NAVIRA_PRODUCTS = [
     chicory: '0%',
     notes: 'Floral Sweetness, Rich Amber, Pure',
     isArtisanal: true,
-    description: 'Pure golden natural honey sourced from the lush flowering forests of the Western Ghats. Packed hygienically in transparent glass jars for homes, gourmet retail, wellness buyers, and bulk supply.',
+    description: 'Authentic Natural Honey sourced from the lush flowering forests of the Western Ghats. Packed hygienically in transparent glass jars for homes, gourmet retail, wellness buyers, and bulk supply.',
     imageUrl: 'images/honey_dipper.jpg',
     sizes: ['250g Jar', '500g Jar', '1kg Jar', 'Bulk'],
     grinds: ['Liquid Raw Honey', 'Honeycomb Cut']
@@ -443,13 +443,13 @@ const NAVIRA_ORIGINS = [
 
 // 100% Spices, White Cardamom, Green Cardamom, Black Pepper & Natural Honey Gallery (Zero Coffee)
 const NAVIRA_GALLERY = [
-  { src: 'images/white_cardamom_bowl.jpg', title: 'Premium White Cardamom Pods', category: 'White Cardamom' },
+  { src: 'images/white_cardamom_bowl.jpg', title: 'White Cardamom Pods', category: 'White Cardamom' },
   { src: 'images/white_cardamom_macro.jpg', title: 'White Cardamom Macro Close-Up', category: 'White Cardamom' },
   { src: 'images/white_cardamom_pack.jpg', title: 'White Cardamom Export Packaging', category: 'Packaging' },
-  { src: 'images/cardamom_farm.jpg', title: 'Western Ghats Cardamom Plantation', category: 'Agriculture' },
-  { src: 'images/honey_dipper.jpg', title: 'Golden Natural Honey Dipper Pour', category: 'Honey' },
-  { src: 'images/honeycomb.jpg', title: 'Pure Natural Honeycomb Close-Up', category: 'Honey' },
-  { src: 'images/honey_jars.jpg', title: 'Transparent Glass Honey Jars', category: 'Packaging' },
-  { src: 'images/cardamom.jpg', title: 'Vibrant Coorg Green Cardamom', category: 'Spices' },
-  { src: 'images/black_pepper.jpg', title: 'Bold Sun-Dried Black Peppercorns', category: 'Spices' }
+  { src: 'images/cardamom_farm.jpg', title: 'Green Cardamom Plantation', category: 'Agriculture' },
+  { src: 'images/honey_dipper.jpg', title: 'Natural Honey Dipper Pour', category: 'Natural Honey' },
+  { src: 'images/honeycomb.jpg', title: 'Natural Honey Honeycomb Close-Up', category: 'Natural Honey' },
+  { src: 'images/honey_jars.jpg', title: 'Natural Honey Glass Jars', category: 'Packaging' },
+  { src: 'images/cardamom.jpg', title: 'Green Cardamom', category: 'Spices' },
+  { src: 'images/black_pepper.jpg', title: 'Black Pepper', category: 'Spices' }
 ];

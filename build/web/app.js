@@ -275,7 +275,7 @@
             <div class="product-specs-mini">
               <span class="spec-pill">${esc(p.roastLevel)}</span>
               ${isHoney
-                ? `<span class="spec-pill">Pure Forest Honey</span>`
+                ? `<span class="spec-pill">Natural Honey</span>`
                 : isSpice
                   ? `<span class="spec-pill">Pure Whole Spice</span>`
                   : `<span class="spec-pill">Chicory: ${esc(p.chicory)}</span>`
@@ -372,7 +372,7 @@
             }
             ${p.rating > 0
               ? `<span style="font-weight:700;font-size:0.9rem;">★ ${p.rating.toFixed(1)} (${p.reviewCount} reviews)</span>`
-              : `<span style="font-weight:700;font-size:0.82rem;color:var(--accent-forest);text-transform:uppercase;letter-spacing:0.06em;">${isHoney ? 'Pure Golden Honey' : '100% Natural Spice'}</span>`
+              : `<span style="font-weight:700;font-size:0.82rem;color:var(--accent-forest);text-transform:uppercase;letter-spacing:0.06em;">${isHoney ? 'Natural Honey' : '100% Natural Spice'}</span>`
             }
           </div>
           <p style="color:var(--text-secondary);font-size:0.95rem;line-height:1.65;">${esc(p.description)}</p>
