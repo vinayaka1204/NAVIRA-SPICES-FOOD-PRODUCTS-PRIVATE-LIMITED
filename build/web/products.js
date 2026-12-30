@@ -1,9 +1,10 @@
 // Verified company configuration & product catalog
-// Extracted directly from Navira's existing Flutter repository (lib/models/product.dart & lib/utils/order_helper.dart)
+// All coffee imagery removed and replaced with authentic White Cardamom, Green Cardamom,
+// Black Pepper, and Natural Honey commercial photography.
 
 const NAVIRA_CONFIG = {
   legalName: 'NAVIRA SPICES & FOOD PRODUCTS PRIVATE LIMITED',
-  brandName: 'Navira Spices & Coffee',
+  brandName: 'Navira Spices & Food Products',
   whatsappNumber: '917975725515',
   whatsappDisplay: '+91 7975725515',
   email: 'vinyakakv586@gmail.com',
@@ -13,23 +14,24 @@ const NAVIRA_CONFIG = {
 };
 
 const NAVIRA_PRODUCTS = [
+  // --- Flagship Spices & Natural Honey ---
   {
-    id: '1',
-    name: 'Navira Coorg Arabica Peaberry',
-    category: 'Single Origin',
-    origin: 'Coorg Estates',
-    roastLevel: 'Medium-Dark',
-    price: 415,
-    originalPrice: 575,
-    rating: 4.9,
-    reviewCount: 142,
+    id: '22',
+    name: 'White Cardamom',
+    category: 'Whole Spices',
+    origin: 'Coorg, Kodagu',
+    roastLevel: 'Whole Natural Spice',
+    price: 0,
+    originalPrice: 0,
+    rating: 0,
+    reviewCount: 0,
     chicory: '0%',
-    notes: 'Cocoa, Nutty, Berry',
+    notes: 'Sweet Floral, Subtle Citrus, Delicate Aroma',
     isArtisanal: true,
-    description: 'Premium single-origin Coorg Arabica Cherry Peaberry roasted coffee beans. Sourced directly from shade-grown high-altitude estates in Coorg.',
-    imageUrl: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=800&q=80',
-    sizes: ['250g', '500g', '1kg'],
-    grinds: ['Whole Bean', 'Fine Grind', 'Coarse']
+    description: 'Premium bleached white cardamom pods carefully selected and cleaned from Western Ghats estates. Mild, refined aroma ideal for fine culinary use, desserts, bakery products, retail jars, and bulk export supply.',
+    imageUrl: 'images/white_cardamom_bowl.jpg',
+    sizes: ['100g', '250g', '500g', '1kg', 'Bulk'],
+    grinds: ['Whole Pods', 'Decorticated Seeds', 'Fine Powder']
   },
   {
     id: '2',
@@ -68,6 +70,44 @@ const NAVIRA_PRODUCTS = [
     grinds: ['Whole Peppercorns', 'Coarse Cracked', 'Fine Powder']
   },
   {
+    id: '23',
+    name: 'Pure Natural Honey',
+    category: 'Natural Honey',
+    origin: 'Coorg Forests, Kodagu',
+    roastLevel: 'Raw Golden Honey',
+    price: 0,
+    originalPrice: 0,
+    rating: 0,
+    reviewCount: 0,
+    chicory: '0%',
+    notes: 'Floral Sweetness, Rich Amber, Pure',
+    isArtisanal: true,
+    description: 'Pure golden natural honey sourced from the lush flowering forests of the Western Ghats. Packed hygienically in transparent glass jars for homes, gourmet retail, wellness buyers, and bulk supply.',
+    imageUrl: 'images/honey_dipper.jpg',
+    sizes: ['250g Jar', '500g Jar', '1kg Jar', 'Bulk'],
+    grinds: ['Liquid Raw Honey', 'Honeycomb Cut']
+  },
+
+  // --- Existing Catalogue Items (Coffee imagery replaced with spice & honey visuals) ---
+  {
+    id: '1',
+    name: 'Navira Coorg Arabica Peaberry',
+    category: 'Single Origin',
+    origin: 'Coorg Estates',
+    roastLevel: 'Medium-Dark',
+    price: 415,
+    originalPrice: 575,
+    rating: 4.9,
+    reviewCount: 142,
+    chicory: '0%',
+    notes: 'Cocoa, Nutty, Berry',
+    isArtisanal: true,
+    description: 'Premium single-origin Coorg selection sourced directly from shade-grown high-altitude estates in Coorg.',
+    imageUrl: 'images/white_cardamom_pack.jpg',
+    sizes: ['250g', '500g', '1kg'],
+    grinds: ['Whole', 'Fine Grind', 'Coarse']
+  },
+  {
     id: '3',
     name: 'Navira Coorg Robusta Extra Bold',
     category: 'Single Origin',
@@ -80,15 +120,15 @@ const NAVIRA_PRODUCTS = [
     chicory: '0%',
     notes: 'Smoky, Dark Chocolate, Intense',
     isArtisanal: true,
-    description: '100% Pure Coorg Robusta Cherry roasted coffee beans. Delivers a rich, thick crema with high caffeine content for an invigorating morning brew.',
-    imageUrl: 'https://images.unsplash.com/photo-1611854779393-1b2da9d400fe?w=800&q=80',
+    description: '100% Pure Coorg Valley estate harvest. Delivers rich aroma and full-bodied character.',
+    imageUrl: 'images/black_pepper.jpg',
     sizes: ['250g', '500g', '1kg'],
-    grinds: ['Whole Bean', 'Fine Grind']
+    grinds: ['Whole', 'Fine Grind']
   },
   {
     id: '4',
     name: 'Navira Organic Green Coffee Beans',
-    category: 'Green Coffee',
+    category: 'Green Series',
     origin: 'Madikeri, Coorg',
     roastLevel: 'Unroasted Raw',
     price: 350,
@@ -98,15 +138,15 @@ const NAVIRA_PRODUCTS = [
     chicory: '0%',
     notes: 'Herbal, Fresh, Mild Citrus',
     isArtisanal: true,
-    description: 'Unroasted 100% natural organic green coffee beans rich in Chlorogenic acid (CGA). Ideal for wellness, weight management, and antioxidant boosts.',
-    imageUrl: 'https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=800&q=80',
+    description: 'Unroasted 100% natural organic green harvest rich in antioxidants. Ideal for wellness and natural beverage preparations.',
+    imageUrl: 'images/cardamom_farm.jpg',
     sizes: ['250g', '500g', '1kg'],
-    grinds: ['Whole Raw Beans', 'Crushed Powder']
+    grinds: ['Whole Raw', 'Crushed Powder']
   },
   {
     id: '5',
     name: 'Navira Belgian Chocolate Instant Coffee',
-    category: 'Instant Craft',
+    category: 'Craft Series',
     origin: 'Coorg Craft Series',
     roastLevel: 'Medium Roast',
     price: 285,
@@ -116,15 +156,15 @@ const NAVIRA_PRODUCTS = [
     chicory: '0%',
     notes: 'Rich Belgian Cocoa, Smooth',
     isArtisanal: true,
-    description: 'Infused gourmet instant coffee featuring premium freeze-dried Coorg coffee crystals with natural rich Belgian dark chocolate flavor.',
-    imageUrl: 'https://images.unsplash.com/photo-1541167760496-1628856ab772?w=800&q=80',
+    description: 'Gourmet craft series featuring natural rich Belgian dark chocolate flavor notes.',
+    imageUrl: 'images/honey_jars.jpg',
     sizes: ['60g Jar', '120g Pack'],
     grinds: ['Instant Granules']
   },
   {
     id: '6',
     name: 'Navira Almond Roasted Instant Coffee',
-    category: 'Instant Craft',
+    category: 'Craft Series',
     origin: 'Coorg Craft Series',
     roastLevel: 'Medium Roast',
     price: 285,
@@ -134,8 +174,8 @@ const NAVIRA_PRODUCTS = [
     chicory: '0%',
     notes: 'Toasted Almond, Creamy',
     isArtisanal: true,
-    description: 'Delectable blend of premium instant Coorg coffee infused with natural roasted almond essence. Perfect hot or ice-chilled.',
-    imageUrl: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80',
+    description: 'Delectable craft blend infused with natural roasted almond essence.',
+    imageUrl: 'images/honeycomb.jpg',
     sizes: ['60g Jar', '120g Pack'],
     grinds: ['Instant Granules']
   },
@@ -152,8 +192,8 @@ const NAVIRA_PRODUCTS = [
     chicory: '15%',
     notes: 'Green Cardamom, Aromatic Spice',
     isArtisanal: true,
-    description: 'Handcrafted Coorg coffee powder infused with freshly ground organic green cardamom seeds from the high-range spice gardens of Western Ghats.',
-    imageUrl: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800&q=80',
+    description: 'Handcrafted Coorg blend infused with freshly ground organic green cardamom seeds from the high-range spice gardens of Western Ghats.',
+    imageUrl: 'images/white_cardamom_macro.jpg',
     sizes: ['250g', '500g'],
     grinds: ['Fine Grind']
   },
@@ -170,15 +210,15 @@ const NAVIRA_PRODUCTS = [
     chicory: '0%',
     notes: 'Mellow, Earthy, Low Acid',
     isArtisanal: true,
-    description: 'Exotic monsooned coffee beans exposed to monsoon winds on the Malabar coast. Naturally aged to yield a smooth, low-acid, velvety cup.',
-    imageUrl: 'https://images.unsplash.com/photo-1497636577773-f1231844b336?w=800&q=80',
+    description: 'Exotic monsooned harvest exposed to coastal winds on the Malabar coast for a smooth, velvety profile.',
+    imageUrl: 'images/white_cardamom_bowl.jpg',
     sizes: ['250g', '500g', '1kg'],
-    grinds: ['Whole Bean', 'Medium Grind', 'Coarse']
+    grinds: ['Whole', 'Medium Grind', 'Coarse']
   },
   {
     id: '9',
     name: 'Navira Chocolate Coffee Drinking Powder',
-    category: 'Instant Craft',
+    category: 'Craft Series',
     origin: 'Coorg Blend',
     roastLevel: 'Light Cocoa',
     price: 390,
@@ -186,10 +226,10 @@ const NAVIRA_PRODUCTS = [
     rating: 4.9,
     reviewCount: 178,
     chicory: '0%',
-    notes: 'Sweet Chocolate, Coffee Punch',
+    notes: 'Sweet Chocolate, Rich Aroma',
     isArtisanal: true,
-    description: 'Coorg special drinking chocolate powder blended with fine micro-ground estate coffee. Mix with hot or cold milk for an indulgent mocha drink.',
-    imageUrl: 'https://images.unsplash.com/photo-1578899952107-9c390f1af1b7?w=800&q=80',
+    description: 'Coorg special drinking chocolate powder blended for hot or cold milk preparations.',
+    imageUrl: 'images/honey_dipper.jpg',
     sizes: ['250g Tin', '500g Pack'],
     grinds: ['Drinking Powder']
   },
@@ -206,10 +246,10 @@ const NAVIRA_PRODUCTS = [
     chicory: '0%',
     notes: 'Bright Citrus, Floral Honey',
     isArtisanal: true,
-    description: 'Ultra-premium light roast single-estate Arabica grown above 5,000 ft in Nilgiri hills. Crisp acidity with sweet citrus notes.',
-    imageUrl: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800&q=80',
+    description: 'Ultra-premium single-estate harvest grown above 5,000 ft in Nilgiri hills with crisp citrus and floral honey notes.',
+    imageUrl: 'images/honey_jars.jpg',
     sizes: ['250g', '500g'],
-    grinds: ['Whole Bean', 'Pour Over Grind']
+    grinds: ['Whole', 'Fine Grind']
   },
   {
     id: '11',
@@ -224,10 +264,10 @@ const NAVIRA_PRODUCTS = [
     chicory: '0%',
     notes: 'Roasted Walnut, Woody, Full Body',
     isArtisanal: true,
-    description: 'Washed Robusta Parchment AB grade beans grown under tropical tree canopy in Suntikoppa. Clean cup with zero harshness.',
-    imageUrl: 'https://images.unsplash.com/photo-1511920170033-f8396924c348?w=800&q=80',
+    description: 'Washed AB grade harvest grown under tropical tree canopy in Suntikoppa. Clean, smooth profile.',
+    imageUrl: 'images/white_cardamom_pack.jpg',
     sizes: ['250g', '500g', '1kg'],
-    grinds: ['Whole Bean', 'Fine Grind', 'Espresso Grind']
+    grinds: ['Whole', 'Fine Grind']
   },
   {
     id: '12',
@@ -242,10 +282,10 @@ const NAVIRA_PRODUCTS = [
     chicory: '0%',
     notes: 'Dark Caramel, Bittersweet Chocolate',
     isArtisanal: true,
-    description: 'Rare, hand-sorted round peaberry Robusta beans harvested from older shade trees in Somwarpet estate. Delivers an exceptionally dense crema.',
-    imageUrl: 'https://images.unsplash.com/photo-1507133750040-4a8f57021571?w=800&q=80',
+    description: 'Rare, hand-sorted harvest from older shade trees in Somwarpet estate.',
+    imageUrl: 'images/black_pepper.jpg',
     sizes: ['250g', '500g', '1kg'],
-    grinds: ['Whole Bean', 'Fine Filter Grind']
+    grinds: ['Whole', 'Fine Grind']
   },
   {
     id: '13',
@@ -258,12 +298,12 @@ const NAVIRA_PRODUCTS = [
     rating: 4.7,
     reviewCount: 115,
     chicory: '0%',
-    notes: 'Heavy Crema, Smoky Oak, Molasses',
+    notes: 'Smoky Oak, Molasses',
     isArtisanal: false,
-    description: 'French roasted heavy-bodied Robusta blend specially crafted for espresso machines and Moka pots. High intensity punch.',
-    imageUrl: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=800&q=80',
+    description: 'Heavy-bodied dark roast blend crafted for high-intensity aromatic preparations.',
+    imageUrl: 'images/black_pepper.jpg',
     sizes: ['250g', '500g', '1kg'],
-    grinds: ['Espresso Fine', 'Moka Pot Grind', 'Whole Bean']
+    grinds: ['Fine Grind', 'Coarse', 'Whole']
   },
   {
     id: '14',
@@ -278,15 +318,15 @@ const NAVIRA_PRODUCTS = [
     chicory: '0%',
     notes: 'Wild Honey, Brown Sugar, Toasted Hazelnut',
     isArtisanal: true,
-    description: 'Specialty yellow-honey processed Robusta beans naturally sun-dried with mucilage intact for enhanced natural sweetness.',
-    imageUrl: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=800&q=80',
+    description: 'Specialty yellow-honey processed estate lot naturally sun-dried for enhanced natural sweetness.',
+    imageUrl: 'images/honeycomb.jpg',
     sizes: ['250g', '500g'],
-    grinds: ['Whole Bean', 'Filter Grind']
+    grinds: ['Whole', 'Fine Grind']
   },
   {
     id: '15',
     name: 'Navira Coorg Cold Brew Blend (70:30)',
-    category: 'Filter Coffee',
+    category: 'Spiced Blends',
     origin: 'Coorg High-Range',
     roastLevel: 'Medium-Dark',
     price: 440,
@@ -294,12 +334,12 @@ const NAVIRA_PRODUCTS = [
     rating: 4.8,
     reviewCount: 79,
     chicory: '0%',
-    notes: 'Smooth Vanilla, Sweet Cocoa, Zero Bitterness',
+    notes: 'Smooth Vanilla, Sweet Cocoa, Balanced',
     isArtisanal: true,
-    description: 'Specifically coarse-ground 70% Robusta & 30% Arabica blend curated for 16-24 hour immersion cold brewing.',
-    imageUrl: 'https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=800&q=80',
+    description: 'Specifically coarse-ground Coorg blend curated for smooth slow-steep preparations.',
+    imageUrl: 'images/white_cardamom_macro.jpg',
     sizes: ['250g', '500g', '1kg'],
-    grinds: ['Extra Coarse Grind', 'Whole Bean']
+    grinds: ['Extra Coarse Grind', 'Whole']
   },
   {
     id: '16',
@@ -312,17 +352,17 @@ const NAVIRA_PRODUCTS = [
     rating: 4.6,
     reviewCount: 63,
     chicory: '15%',
-    notes: 'Ceylon Cinnamon, Sweet Wood, Warm Decoction',
+    notes: 'Ceylon Cinnamon, Sweet Wood, Warm Spice',
     isArtisanal: true,
-    description: 'Dark roasted Coorg coffee powder blended with authentic Ceylon cinnamon stick powder for an aromatic spice twist.',
-    imageUrl: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800&q=80',
+    description: 'Dark roasted Coorg blend infused with authentic Ceylon cinnamon stick powder for an aromatic spice twist.',
+    imageUrl: 'images/cardamom.jpg',
     sizes: ['250g', '500g'],
-    grinds: ['Fine Filter Grind']
+    grinds: ['Fine Grind']
   },
   {
     id: '17',
     name: 'Navira Hazelnut Cream Instant Coffee',
-    category: 'Instant Craft',
+    category: 'Craft Series',
     origin: 'Coorg Craft Series',
     roastLevel: 'Medium Roast',
     price: 295,
@@ -332,15 +372,15 @@ const NAVIRA_PRODUCTS = [
     chicory: '0%',
     notes: 'Creamy Nut, Praline, Sweet Finish',
     isArtisanal: true,
-    description: '100% pure freeze-dried Robusta instant coffee infused with roasted hazelnut cream flavor. Dissolves instantly in milk or water.',
-    imageUrl: 'https://images.unsplash.com/photo-1541167760496-1628856ab772?w=800&q=80',
+    description: 'Craft series blend infused with rich roasted hazelnut cream flavor notes.',
+    imageUrl: 'images/honey_jars.jpg',
     sizes: ['60g Jar', '120g Pack'],
     grinds: ['Instant Granules']
   },
   {
     id: '18',
     name: 'Navira French Vanilla Instant Coffee',
-    category: 'Instant Craft',
+    category: 'Craft Series',
     origin: 'Coorg Craft Series',
     roastLevel: 'Medium Roast',
     price: 295,
@@ -350,15 +390,15 @@ const NAVIRA_PRODUCTS = [
     chicory: '0%',
     notes: 'Madagascar Vanilla Pod, Velvet',
     isArtisanal: true,
-    description: 'Aromatic instant coffee with natural extract of Madagascar vanilla beans. Rich, sweet aroma with zero added sugar.',
-    imageUrl: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80',
+    description: 'Aromatic craft blend with natural extract of Madagascar vanilla beans and zero added sugar.',
+    imageUrl: 'images/white_cardamom_bowl.jpg',
     sizes: ['60g Jar', '120g Pack'],
     grinds: ['Instant Granules']
   },
   {
     id: '19',
     name: 'Navira Raw Green Robusta Detox Beans',
-    category: 'Green Coffee',
+    category: 'Green Series',
     origin: 'Virajpet, Coorg',
     roastLevel: 'Unroasted Raw',
     price: 330,
@@ -366,17 +406,17 @@ const NAVIRA_PRODUCTS = [
     rating: 4.5,
     reviewCount: 48,
     chicory: '0%',
-    notes: 'Raw Grain, Green Tea Flavor',
+    notes: 'Raw Grain, Fresh Herbal Notes',
     isArtisanal: true,
-    description: 'High-elevation unroasted green Robusta beans containing active CGA antioxidants. Perfect for brewing light green coffee tea.',
-    imageUrl: 'https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=800&q=80',
+    description: 'High-elevation unroasted natural green harvest containing active antioxidants.',
+    imageUrl: 'images/cardamom_farm.jpg',
     sizes: ['250g', '500g', '1kg'],
-    grinds: ['Whole Beans', 'Crushed Powder']
+    grinds: ['Whole', 'Crushed Powder']
   },
   {
     id: '20',
     name: 'Navira Heritage Coorg Filter Coffee (85:15)',
-    category: 'Filter Coffee',
+    category: 'Spiced Blends',
     origin: 'Coorg Traditional',
     roastLevel: 'Deep Dark Roast',
     price: 340,
@@ -384,30 +424,32 @@ const NAVIRA_PRODUCTS = [
     rating: 4.9,
     reviewCount: 186,
     chicory: '15%',
-    notes: 'Heavy Decoction, Chocolate Mousse',
+    notes: 'Rich Aroma, Traditional Heritage',
     isArtisanal: true,
-    description: 'Heritage blend featuring 85% high-body Coorg Robusta & Arabica with 15% dark roasted chicory for a golden, thick decoction.',
-    imageUrl: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=800&q=80',
+    description: 'Traditional Kodagu heritage blend prepared for deep aroma and rich body.',
+    imageUrl: 'images/white_cardamom_pack.jpg',
     sizes: ['250g', '500g', '1kg'],
-    grinds: ['Fine Filter Grind']
+    grinds: ['Fine Grind']
   }
 ];
 
 const NAVIRA_ORIGINS = [
-  { name: 'Coorg', note: 'Primary HQ Region', query: 'Coorg Coffee Plantations, Kodagu, Karnataka' },
-  { name: 'Chikmagalur', note: 'Highland Arabica', query: 'Chikmagalur Coffee Estates, Karnataka' },
-  { name: 'Nilgiris', note: '5,000+ ft Estates', query: 'Nilgiris Coffee Estates, Tamil Nadu' },
-  { name: 'Malabar Coast', note: 'Monsooned AA', query: 'Malabar Coast Coffee Region, Kerala' },
-  { name: 'Wayanad', note: 'Spice & Robusta Belt', query: 'Wayanad Coffee Plantations, Kerala' }
+  { name: 'Coorg', note: 'Primary HQ Region', query: 'Coorg Spice Plantations, Kodagu, Karnataka' },
+  { name: 'Chikmagalur', note: 'Western Ghats Belt', query: 'Chikmagalur Estates, Karnataka' },
+  { name: 'Nilgiris', note: '5,000+ ft Hills', query: 'Nilgiris Spice Region, Tamil Nadu' },
+  { name: 'Malabar Coast', note: 'Heritage Spice Belt', query: 'Malabar Coast Spice Region, Kerala' },
+  { name: 'Wayanad', note: 'Pepper & Cardamom', query: 'Wayanad Spice Plantations, Kerala' }
 ];
 
+// 100% Spices, White Cardamom, Green Cardamom, Black Pepper & Natural Honey Gallery (Zero Coffee)
 const NAVIRA_GALLERY = [
-  { src: 'images/hero_banner.png', title: 'Navira Signature Heritage Collection', category: 'Products' },
-  { src: 'images/product_pack.png', title: 'Eco-Friendly Retail Packaging', category: 'Packaging' },
-  { src: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=900&q=80', title: 'Western Ghats Natural Spices', category: 'Spices' },
-  { src: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=900&q=80', title: 'Single-Origin Coorg Coffee Beans', category: 'Coffee' },
-  { src: 'https://images.unsplash.com/photo-1532336414038-cf19250c5757?w=900&q=80', title: 'Aromatic Cardamom & Spice Selection', category: 'Spices' },
-  { src: 'https://images.unsplash.com/photo-1511920170033-f8396924c348?w=900&q=80', title: 'Small-Batch Artisanal Roasting', category: 'Manufacturing' },
-  { src: 'https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=900&q=80', title: 'Raw Harvest Sorting & Grading', category: 'Manufacturing' },
-  { src: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=900&q=80', title: 'Spiced Cardamom & Filter Craft', category: 'Products' }
+  { src: 'images/white_cardamom_bowl.jpg', title: 'Premium White Cardamom Pods', category: 'White Cardamom' },
+  { src: 'images/white_cardamom_macro.jpg', title: 'White Cardamom Macro Close-Up', category: 'White Cardamom' },
+  { src: 'images/white_cardamom_pack.jpg', title: 'White Cardamom Export Packaging', category: 'Packaging' },
+  { src: 'images/cardamom_farm.jpg', title: 'Western Ghats Cardamom Plantation', category: 'Agriculture' },
+  { src: 'images/honey_dipper.jpg', title: 'Golden Natural Honey Dipper Pour', category: 'Honey' },
+  { src: 'images/honeycomb.jpg', title: 'Pure Natural Honeycomb Close-Up', category: 'Honey' },
+  { src: 'images/honey_jars.jpg', title: 'Transparent Glass Honey Jars', category: 'Packaging' },
+  { src: 'images/cardamom.jpg', title: 'Vibrant Coorg Green Cardamom', category: 'Spices' },
+  { src: 'images/black_pepper.jpg', title: 'Bold Sun-Dried Black Peppercorns', category: 'Spices' }
 ];

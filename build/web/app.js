@@ -244,11 +244,13 @@
     productsGrid.innerHTML = filteredProducts.map((p, idx) => {
       const waMsg = `Hello Navira Spices & Food Products,\n\nI would like to inquire about:\n• Product: ${p.name}\n• Category: ${p.category}\n• Origin: ${p.origin}\n• Available Sizes: ${p.sizes.join(', ')}\n\nPlease share pricing, MOQ, and delivery details.`;
       const isSpice = p.category === 'Whole Spices';
+      const isHoney = p.category === 'Natural Honey';
       const hasPrice = p.price > 0;
       const discount = hasPrice && p.originalPrice > p.price
         ? Math.round(((p.originalPrice - p.price) / p.originalPrice) * 100)
         : 0;
-      const fallbackImg = isSpice ? 'images/cardamom.jpg' : 'images/product_pack.png';
+      const fallbackImg = isHoney ? 'images/honey_jars.jpg' : isSpice ? 'images/white_cardamom_bowl.jpg' : 'images/white_cardamom_pack.jpg';
+      const badgeClass = isHoney ? 'badge-gold' : isSpice ? 'badge-green' : 'badge-dark';
 
       return `
         <article class="product-card reveal" style="transition-delay:${Math.min(idx % 6, 5) * 55}ms">
@@ -256,7 +258,7 @@
             <img src="${esc(p.imageUrl)}" alt="${esc(p.name)}" loading="lazy"
                  onerror="this.onerror=null;this.src='${fallbackImg}';" />
             <div class="product-badges">
-              <span class="badge ${isSpice ? 'badge-green' : 'badge-dark'}">${esc(p.category)}</span>
+              <span class="badge ${badgeClass}">${esc(p.category)}</span>
               ${discount > 0 ? `<span class="badge badge-gold">${discount}% OFF</span>` : ''}
             </div>
           </div>
@@ -272,9 +274,11 @@
             <p class="product-desc">${esc(p.description)}</p>
             <div class="product-specs-mini">
               <span class="spec-pill">${esc(p.roastLevel)}</span>
-              ${isSpice
-                ? `<span class="spec-pill">Pure Whole Spice</span>`
-                : `<span class="spec-pill">Chicory: ${esc(p.chicory)}</span>`
+              ${isHoney
+                ? `<span class="spec-pill">Pure Forest Honey</span>`
+                : isSpice
+                  ? `<span class="spec-pill">Pure Whole Spice</span>`
+                  : `<span class="spec-pill">Chicory: ${esc(p.chicory)}</span>`
               }
               <span class="spec-pill">${esc(p.sizes[0])}–${esc(p.sizes[p.sizes.length - 1])}</span>
             </div>
@@ -341,6 +345,8 @@
 
   function renderProductModalContent(p) {
     const isSpice = p.category === 'Whole Spices';
+    const isHoney = p.category === 'Natural Honey';
+    const isNaturalFood = isSpice || isHoney;
     const hasPrice = p.price > 0;
     const updateActionLinks = () => {
       const waBtn = $('#modal-wa-btn');
@@ -354,7 +360,7 @@
     productModalBody.innerHTML = `
       <div class="product-modal-grid">
         <div class="product-modal-img">
-          <img src="${esc(p.imageUrl)}" alt="${esc(p.name)}" onerror="this.onerror=null;this.src='${isSpice ? 'images/cardamom.jpg' : 'images/product_pack.png'}';" />
+          <img src="${esc(p.imageUrl)}" alt="${esc(p.name)}" onerror="this.onerror=null;this.src='${isHoney ? 'images/honey_jars.jpg' : 'images/white_cardamom_pack.jpg'}';" />
         </div>
         <div class="product-modal-body">
           <span class="eyebrow" style="margin-bottom:8px;">${esc(p.category)} • ${esc(p.origin)}</span>
@@ -366,16 +372,16 @@
             }
             ${p.rating > 0
               ? `<span style="font-weight:700;font-size:0.9rem;">★ ${p.rating.toFixed(1)} (${p.reviewCount} reviews)</span>`
-              : `<span style="font-weight:700;font-size:0.82rem;color:var(--accent-forest);text-transform:uppercase;letter-spacing:0.06em;">100% Natural Spice</span>`
+              : `<span style="font-weight:700;font-size:0.82rem;color:var(--accent-forest);text-transform:uppercase;letter-spacing:0.06em;">${isHoney ? 'Pure Golden Honey' : '100% Natural Spice'}</span>`
             }
           </div>
           <p style="color:var(--text-secondary);font-size:0.95rem;line-height:1.65;">${esc(p.description)}</p>
 
           <div class="modal-specs">
             <div class="modal-spec-box"><small>Origin</small><strong>${esc(p.origin)}</strong></div>
-            <div class="modal-spec-box"><small>${isSpice ? 'Grade / Type' : 'Roast / Type'}</small><strong>${esc(p.roastLevel)}</strong></div>
-            <div class="modal-spec-box"><small>${isSpice ? 'Purity' : 'Chicory Ratio'}</small><strong>${isSpice ? '100% Natural Whole' : esc(p.chicory)}</strong></div>
-            <div class="modal-spec-box"><small>${isSpice ? 'Aroma Notes' : 'Tasting Notes'}</small><strong>${esc(p.notes)}</strong></div>
+            <div class="modal-spec-box"><small>${isNaturalFood ? 'Grade / Type' : 'Roast / Type'}</small><strong>${esc(p.roastLevel)}</strong></div>
+            <div class="modal-spec-box"><small>${isNaturalFood ? 'Purity' : 'Chicory Ratio'}</small><strong>${isHoney ? '100% Pure Raw' : isSpice ? '100% Natural Whole' : esc(p.chicory)}</strong></div>
+            <div class="modal-spec-box"><small>${isNaturalFood ? 'Aroma Notes' : 'Tasting Notes'}</small><strong>${esc(p.notes)}</strong></div>
           </div>
 
           <span class="option-label">Available Pack Sizes</span>
@@ -383,13 +389,13 @@
             ${p.sizes.map(s => `<button type="button" class="option-pill ${s === selectedSize ? 'selected' : ''}" data-size="${esc(s)}">${esc(s)}</button>`).join('')}
           </div>
 
-          <span class="option-label">${isSpice ? 'Available Form' : 'Available Grind / Form'}</span>
+          <span class="option-label">${isNaturalFood ? 'Available Form' : 'Available Grind / Form'}</span>
           <div class="option-pills" id="modal-grinds">
             ${p.grinds.map(g => `<button type="button" class="option-pill ${g === selectedGrind ? 'selected' : ''}" data-grind="${esc(g)}">${esc(g)}</button>`).join('')}
           </div>
 
           <p style="font-size:0.78rem;color:var(--text-muted);margin-top:14px;">
-            Packaging: ${isSpice ? 'Sealed aroma-lock retail pouches & bulk sacks available on inquiry.' : 'Eco-friendly kraft / sealed barrier pack (bulk &amp; custom B2B packaging on inquiry).'}
+            Packaging: ${isHoney ? 'Sealed transparent glass jars &amp; bulk food-grade containers on inquiry.' : isSpice ? 'Sealed aroma-lock retail pouches &amp; bulk sacks available on inquiry.' : 'Eco-friendly kraft / sealed barrier pack (bulk &amp; custom B2B packaging on inquiry).'}
           </p>
 
           <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;">
